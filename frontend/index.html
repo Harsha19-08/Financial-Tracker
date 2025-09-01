@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Trading Simulation Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <span>AI Trading Dashboard</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#simulation" class="nav-link">Simulation</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <div class="hero-container" data-aos="fade-up">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">AI-Powered</span>
+                    <br>Trading Simulation
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced multi-agent system with real-time asset discovery, 
+                    intelligent analysis, and dynamic portfolio optimization
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="stat-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Assets Analyzed</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">9</div>
+                            <div class="stat-label">AI Agents</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">10</div>
+                            <div class="stat-label">Day Simulation</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="startSimulation()" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-rocket"></i>
+                    Start Simulation
+                </button>
+            </div>
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="300">
+                <div class="trading-chart">
+                    <canvas id="heroChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulation Section -->
+    <section class="simulation-section" id="simulation">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Simulation Dashboard</h2>
+            
+            <!-- Control Panel -->
+            <div class="control-panel" data-aos="fade-up" data-aos-delay="100">
+                <div class="control-group">
+                    <label for="investment">Initial Investment (₹)</label>
+                    <input type="number" id="investment" value="100000" min="10000" step="1000">
+                </div>
+                <div class="control-group">
+                    <label for="duration">Duration (Days)</label>
+                    <select id="duration">
+                        <option value="5">5 Days</option>
+                        <option value="10" selected>10 Days</option>
+                        <option value="15">15 Days</option>
+                    </select>
+                </div>
+                <button class="simulate-btn" onclick="runSimulation()">
+                    <i class="fas fa-play"></i>
+                    Run Simulation
+                </button>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="step-label">Discovering Assets</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="step-label">AI Analysis</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="step-label">Trading Simulation</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="step-label">Results</div>
+                </div>
+            </div>
+
+            <!-- Live Updates -->
+            <div class="live-updates" id="liveUpdates" style="display: none;">
+                <div class="update-header">
+                    <h3>Live Simulation Updates</h3>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>Running</span>
+                    </div>
+                </div>
+                <div class="updates-feed" id="updatesFeed">
+                    <!-- Updates will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Portfolio Performance</h2>
+            
+            <div class="portfolio-grid">
+                <!-- Portfolio Summary Card -->
+                <div class="portfolio-card summary-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-header">
+                        <h3>Portfolio Summary</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="summary-stats">
+                        <div class="summary-stat">
+                            <div class="stat-label">Initial Investment</div>
+                            <div class="stat-value" id="initialInvestment">₹1,00,000</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="stat-label">Current Value</div>
+                            <div class="stat-value" id="currentValue">₹1,05,000</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="stat-label">Total Return</div>
+                            <div class="stat-value positive" id="totalReturn">+₹5,000 (5.0%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="portfolio-card chart-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-header">
+                        <h3>Performance Timeline</h3>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" onclick="switchChart('value')">Value</button>
+                            <button class="chart-btn" onclick="switchChart('return')">Return %</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Holdings -->
+                <div class="portfolio-card holdings-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-header">
+                        <h3>Top Holdings</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="holdings-list" id="holdingsList">
+                        <!-- Holdings will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="analytics-section" id="analytics">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">AI Analytics & Insights</h2>
+            
+            <!-- Analytics Cards -->
+            <div class="analytics-grid">
+                <!-- AI Summary Card -->
+                <div class="analytics-card ai-summary-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-header">
+                        <h3>AI Summary</h3>
+                        <div class="ai-badge">
+                            <i class="fas fa-robot"></i>
+                            AI Powered
+                        </div>
+                    </div>
+                    <div class="ai-summary-content" id="aiSummaryContent">
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="summary-text">
+                                <div class="summary-title">Best Performing Asset</div>
+                                <div class="summary-value">ICICI Bank Limited (+12.5%)</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="summary-text">
+                                <div class="summary-title">Strategy Effectiveness</div>
+                                <div class="summary-value">Excellent Performance</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="summary-text">
+                                <div class="summary-title">Risk Assessment</div>
+                                <div class="summary-value">Well Diversified</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Table -->
+                <div class="analytics-card table-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-header">
+                        <h3>10-Day Performance Table</h3>
+                        <button class="generate-table-btn" onclick="generateDetailedTable()">
+                            <i class="fas fa-table"></i>
+                            Generate Table
+                        </button>
+                    </div>
+                    <div class="table-container" id="tableContainer">
+                        <!-- Table will be generated here -->
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="analytics-card insights-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-header">
+                        <h3>AI Insights & Recommendations</h3>
+                        <div class="insights-badge">
+                            <i class="fas fa-lightbulb"></i>
+                            Smart Insights
+                        </div>
+                    </div>
+                    <div class="insights-content" id="insightsContent">
+                        <!-- Insights will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AI Trading System</h4>
+                    <p>Advanced multi-agent trading simulation with real-time data</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies</h4>
+                    <ul>
+                        <li>Python Multi-Agent System</li>
+                        <li>Real-time API Integration</li>
+                        <li>Advanced Analytics</li>
+                        <li>Machine Learning</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Dynamic Asset Discovery</li>
+                        <li>Intelligent Analysis</li>
+                        <li>Risk Management</li>
+                        <li>Portfolio Optimization</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Trading Simulation. Built for demonstration purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
